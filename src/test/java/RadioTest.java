@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 class RadioTest {
 
     @Test
-    void nextInBoundsTest() {
+    void nextInBoundsDefaultTest() {
         Radio radio = new Radio();
         radio.next();
         int expected = 1;
@@ -13,11 +13,20 @@ class RadioTest {
     }
 
     @Test
-    void nextOnMaxBoundsTest() {
-        Radio radio = new Radio();
+    void nextOnMaxBoundsDefaultConstructorTest() {
+        Radio radio = new Radio ();
         radio.setCurrentRadioStation(9);
         radio.next();
         int expected = 0;
+        int actual = radio.getCurrentRadioStation();
+        Assertions.assertEquals(expected,actual);
+    }
+
+    @Test
+    void nextOnMaxBoundsCustomChannelsCountTest() {
+        Radio radio = new Radio(25);
+        radio.setCurrentRadioStation(24);
+        int expected = 24;
         int actual = radio.getCurrentRadioStation();
         Assertions.assertEquals(expected,actual);
     }
@@ -59,6 +68,18 @@ class RadioTest {
 
         Radio cond = new Radio();
         cond.setCurrentRadioStation(10);
+
+        int expected = 0;
+        int actual = cond.getCurrentRadioStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldNotSetRadioStationBelowMin() {
+
+        Radio cond = new Radio();
+        cond.setCurrentRadioStation(-1);
 
         int expected = 0;
         int actual = cond.getCurrentRadioStation();

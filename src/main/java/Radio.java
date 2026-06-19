@@ -1,6 +1,17 @@
+import lombok.Getter;
+
 public class Radio {
     private int currentRadioStation;
     private int volume;
+    final private int maxRadioStation;
+
+    public Radio() {
+        this.maxRadioStation = 9;
+    }
+
+    public Radio (int stationsCount) {
+        this.maxRadioStation = stationsCount - 1;
+    }
 
     // Getters, setters
     public int getCurrentRadioStation() {
@@ -16,7 +27,7 @@ public class Radio {
             return;
         }
 
-        if (newCurrentRadioStation > 9) {
+        if (newCurrentRadioStation > maxRadioStation) {
             return;
         }
 
@@ -38,7 +49,7 @@ public class Radio {
     // public methods
 
     public void next() {
-        if (currentRadioStation == 9) {
+        if (currentRadioStation == maxRadioStation) {
             currentRadioStation = 0;
         } else {
             currentRadioStation += 1;
