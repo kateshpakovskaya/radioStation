@@ -67,6 +67,18 @@ class RadioTest {
     }
 
     @Test
+    public void shouldNotSetRadioStationBelowMin() {
+
+        Radio cond = new Radio();
+        cond.setCurrentRadioStation(-1);
+
+        int expected = 0;
+        int actual = cond.getCurrentRadioStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
     public void shouldSetNewVolumeValue() {
         Radio cond = new Radio();
         cond.setCurrentVolume(95);
